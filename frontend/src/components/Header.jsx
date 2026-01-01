@@ -1,16 +1,24 @@
 import React from 'react';
 
-const Header = () => {
+const Header = ({ user, children }) => {
   return (
     <header className="bg-gradient-to-r from-blue-600 to-purple-600 text-white">
       <div className="container mx-auto px-4 py-8">
-        <div className="text-center">
-          <h1 className="text-4xl font-bold mb-2">
-            AI Tutor for Software Design Patterns
-          </h1>
-          <p className="text-lg opacity-90 max-w-3xl mx-auto">
-            Get intelligent recommendations for design patterns based on your problem statements using advanced NLP analysis
-          </p>
+        <div className="flex justify-between items-center">
+          <div className="text-center flex-1">
+            <h1 className="text-4xl font-bold mb-2">
+              AI Tutor for Software Design Patterns
+            </h1>
+            <p className="text-lg opacity-90 max-w-3xl mx-auto">
+              Get intelligent recommendations for design patterns based on your problem statements using advanced NLP analysis
+            </p>
+          </div>
+          
+          {user && children && (
+            <div className="ml-8">
+              {children}
+            </div>
+          )}
         </div>
         
         {/* Feature Pills */}
@@ -26,6 +34,9 @@ const Header = () => {
           </span>
           <span className="px-3 py-1 bg-white/20 rounded-full text-sm backdrop-blur-sm">
             Confidence Scoring
+          </span>
+          <span className="px-3 py-1 bg-white/20 rounded-full text-sm backdrop-blur-sm">
+            User Accounts
           </span>
         </div>
       </div>

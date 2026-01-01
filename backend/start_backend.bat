@@ -1,0 +1,9 @@
+@echo off
+echo Starting AI Tutor Backend...
+echo.
+echo Installing dependencies...
+pip install fastapi uvicorn pydantic sqlalchemy passlib python-jose python-multipart email-validator
+echo.
+echo Starting server...
+python main.py
+pause

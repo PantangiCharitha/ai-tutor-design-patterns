@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers import analyze
+from app.routers import analyze, auth
 import uvicorn
 
 # Create FastAPI app instance
@@ -21,6 +21,7 @@ app.add_middleware(
 
 # Include routers
 app.include_router(analyze.router, prefix="/api", tags=["analysis"])
+app.include_router(auth.router, prefix="/api", tags=["authentication"])
 
 @app.get("/")
 def read_root():
