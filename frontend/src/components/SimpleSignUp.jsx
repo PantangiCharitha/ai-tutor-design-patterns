@@ -16,31 +16,20 @@ const SimpleSignUp = ({ onSignUp, onSwitchToSignIn }) => {
     try {
       console.log('Creating account with:', { email, username, password });
       
-      // Use fetch to match basic server format
-      const response = await fetch('http://localhost:8000/api/auth/signup', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email,
-          username,
-          password
-        })
+      // Use authAPI for signup
+      const data = await authAPI.signUp({
+        email,
+        username,
+        password
       });
 
-      const data = await response.json();
       console.log('Signup response:', data);
 
-      if (response.ok) {
-        alert('Account created successfully! Please sign in.');
-        onSignUp(data);
-      } else {
-        setError('Failed to create account');
-      }
+      alert('Account created successfully! Please sign in.');
+      onSignUp(data);
     } catch (err) {
       console.error('Signup error:', err);
-      setError('Failed to connect to server');
+      setError(err.message || 'Failed to create account');
     } finally {
       setIsLoading(false);
     }
@@ -48,11 +37,11 @@ const SimpleSignUp = ({ onSignUp, onSwitchToSignIn }) => {
 
   const testBackend = async () => {
     try {
-      const response = await fetch('http://localhost:8000/health');
+      const response = await fetch('http://localhost:8001/health');
       const data = await response.json();
       alert('Backend is connected! ' + JSON.stringify(data));
     } catch (error) {
-      alert('Backend not running! Please start the backend server.');
+      alert('Backend not running! Please start the backend server first.');
     }
   };
 

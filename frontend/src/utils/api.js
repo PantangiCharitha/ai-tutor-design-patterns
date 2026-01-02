@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Create axios instance with base configuration
 const api = axios.create({
-  baseURL: 'http://localhost:8000',
+  baseURL: 'http://localhost:8002',
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
@@ -41,6 +41,7 @@ export const patternAPI = {
       });
       return response.data;
     } catch (error) {
+      console.error('Analysis error:', error);
       throw new Error(error.response?.data?.detail || 'Failed to analyze problem statement');
     }
   },
@@ -51,6 +52,7 @@ export const patternAPI = {
       const response = await api.get('/patterns');
       return response.data;
     } catch (error) {
+      console.error('Patterns fetch error:', error);
       throw new Error(error.response?.data?.detail || 'Failed to fetch patterns');
     }
   },
@@ -71,9 +73,10 @@ export const authAPI = {
   // Sign up new user
   signUp: async (userData) => {
     try {
-      const response = await api.post('/auth/signup', userData);
+      const response = await api.post('/api/auth/signup', userData);
       return response.data;
     } catch (error) {
+      console.error('Signup error:', error);
       throw new Error(error.response?.data?.detail || 'Failed to create account');
     }
   },
@@ -81,9 +84,10 @@ export const authAPI = {
   // Sign in user
   signIn: async (credentials) => {
     try {
-      const response = await api.post('/auth/login', credentials);
+      const response = await api.post('/api/auth/login', credentials);
       return response.data;
     } catch (error) {
+      console.error('Signin error:', error);
       throw new Error(error.response?.data?.detail || 'Failed to sign in');
     }
   },
@@ -96,13 +100,14 @@ export const authAPI = {
         throw new Error('No authentication token found');
       }
       
-      const response = await api.get('/auth/me', {
+      const response = await api.get('/api/auth/me', {
         headers: {
           'Authorization': `Bearer ${token}`
         }
       });
       return response.data;
     } catch (error) {
+      console.error('Get user error:', error);
       throw new Error(error.response?.data?.detail || 'Failed to get user information');
     }
   },
@@ -112,7 +117,7 @@ export const authAPI = {
     try {
       const token = localStorage.getItem('access_token');
       if (token) {
-        await api.post('/auth/logout', {}, {
+        await api.post('/api/auth/logout', {}, {
           headers: {
             'Authorization': `Bearer ${token}`
           }
@@ -121,6 +126,7 @@ export const authAPI = {
       localStorage.removeItem('access_token');
       localStorage.removeItem('user_info');
     } catch (error) {
+      console.error('Logout error:', error);
       // Even if API call fails, clear local storage
       localStorage.removeItem('access_token');
       localStorage.removeItem('user_info');

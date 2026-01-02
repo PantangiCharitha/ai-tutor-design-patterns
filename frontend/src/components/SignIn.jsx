@@ -26,23 +26,11 @@ const SignIn = ({ onSignIn, onSwitchToSignUp }) => {
     try {
       console.log('Sending signin data:', formData);
       
-      // Use fetch to match basic server format
-      const response = await fetch('http://localhost:8000/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData)
-      });
-
-      const result = await response.json();
+      // Use authAPI for signin
+      const result = await authAPI.signIn(formData);
       console.log('Signin result:', result);
       
-      if (response.ok) {
-        onSignIn(result);
-      } else {
-        setError('Failed to sign in');
-      }
+      onSignIn(result);
     } catch (err) {
       console.error('Signin error:', err);
       setError(err.message || 'Failed to sign in');

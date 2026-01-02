@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Analysis</title>
+</head>
+<body>
+    <h1>🔍 Test Pattern Analysis</h1>
+    <textarea id="problem" rows="4" cols="50" placeholder="Enter your problem statement...">
+I need to create a single instance of a logger class that can be accessed globally throughout my application.
+    </textarea>
+    <br><br>
+    <button onclick="testAnalysis()">Test Analysis</button>
+    <div id="result"></div>
+    
+    <script>
+        async function testAnalysis() {
+            const problem = document.getElementById('problem').value;
+            console.log('🔄 Testing analysis with:', problem);
+            
+            try {
+                const response = await fetch('http://localhost:8000/analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        problem_statement: problem
+                    })
+                });
+                
+                const data = await response.json();
+                console.log('✅ Analysis result:', data);
+                
+                document.getElementById('result').innerHTML = `
+                    <h3>✅ Analysis Complete!</h3>
+                    <p><strong>Patterns Found:</strong> ${data.patterns_found}</p>
+                    <h4>Recommendations:</h4>
+                    ${data.recommendations.map(rec => `
+                        <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+                            <h5>${rec.pattern_name} (${rec.category})</h5>
+                            <p><strong>Confidence:</strong> ${rec.confidence_score}%</p>
+                            <p><strong>Explanation:</strong> ${rec.explanation}</p>
+                            <pre style="background: #f5f5f5; padding: 10px;">${rec.example_code}</pre>
+                        </div>
+                    `).join('')}
+                `;
+            } catch (error) {
+                console.error('❌ Error:', error);
+                document.getElementById('result').innerHTML = `
+                    <h3>❌ Error!</h3>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
